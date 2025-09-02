@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Line Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Reading Line Settings</h1>
+            <p>Customize your reading line appearance and behavior</p>
+        </header>
+
+        <form id="settings-form">
+            <section class="settings-group">
+                <h2>Appearance</h2>
+                
+                <div class="setting-item">
+                    <label for="lineColor">Line Color:</label>
+                    <input type="color" id="lineColor" name="lineColor" value="#ff6b35">
+                </div>
+
+                <div class="setting-item">
+                    <label for="lineThickness">Line Thickness:</label>
+                    <input type="range" id="lineThickness" name="lineThickness" min="1" max="10" value="2">
+                    <span id="thicknessValue">2px</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="lineOpacity">Line Opacity:</label>
+                    <input type="range" id="lineOpacity" name="lineOpacity" min="10" max="100" value="100">
+                    <span id="opacityValue">100%</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="glowEffect">Glow Effect:</label>
+                    <input type="checkbox" id="glowEffect" name="glowEffect" checked>
+                </div>
+
+                <div class="setting-item" id="glowIntensityContainer">
+                    <label for="glowIntensity">Glow Intensity:</label>
+                    <input type="range" id="glowIntensity" name="glowIntensity" min="0" max="10" value="3">
+                    <span id="glowValue">3px</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="animationSpeed">Animation Speed:</label>
+                    <input type="range" id="animationSpeed" name="animationSpeed" min="0" max="500" value="100">
+                    <span id="speedValue">0.1s</span>
+                </div>
+            </section>
+
+            <section class="settings-group">
+                <h2>Movement</h2>
+                
+                <div class="setting-item">
+                    <label for="stepSize">Step Size:</label>
+                    <input type="range" id="stepSize" name="stepSize" min="5" max="100" value="25">
+                    <span id="stepValue">25px</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="initialPosition">Initial Position:</label>
+                    <select id="initialPosition" name="initialPosition">
+                        <option value="top">Top of screen</option>
+                        <option value="top-third" selected>Top third</option>
+                        <option value="center">Center</option>
+                        <option value="bottom-third">Bottom third</option>
+                        <option value="bottom">Bottom of screen</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="settings-group">
+                <h2>Keyboard Shortcuts</h2>
+                
+                <div class="setting-item">
+                    <label for="toggleKey">Toggle Line:</label>
+                    <select id="toggleKey" name="toggleKey">
+                        <option value="Shift+KeyR" selected>Shift + R</option>
+                        <option value="Ctrl+KeyR">Ctrl + R</option>
+                        <option value="Alt+KeyR">Alt + R</option>
+                        <option value="Ctrl+Shift+KeyR">Ctrl + Shift + R</option>
+                        <option value="Ctrl+Alt+KeyR">Ctrl + Alt + R</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="upKey">Move Up:</label>
+                    <select id="upKey" name="upKey">
+                        <option value="ArrowUp" selected>Arrow Up</option>
+                        <option value="KeyW">W</option>
+                        <option value="KeyK">K</option>
+                        <option value="Minus">-</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="downKey">Move Down:</label>
+                    <select id="downKey" name="downKey">
+                        <option value="ArrowDown" selected>Arrow Down</option>
+                        <option value="KeyS">S</option>
+                        <option value="KeyJ">J</option>
+                        <option value="Equal">+</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="preview-section">
+                <h2>Preview</h2>
+                <div id="preview-container">
+                    <div id="preview-line" class="reading-line-preview"></div>
+                    <p>This is how your reading line will look</p>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button type="button" id="resetBtn">Reset to Defaults</button>
+                <button type="button" id="saveBtn">Save Settings</button>
+            </div>
+        </form>
+
+        <div id="status" class="status hidden"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
