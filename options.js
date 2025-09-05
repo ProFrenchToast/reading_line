@@ -15,11 +15,7 @@ const DEFAULT_SETTINGS = {
 let currentSettings = { ...DEFAULT_SETTINGS };
 
 function updateValueDisplays() {
-    document.getElementById('thicknessValue').textContent = currentSettings.lineThickness + 'px';
     document.getElementById('opacityValue').textContent = currentSettings.lineOpacity + '%';
-    document.getElementById('glowValue').textContent = currentSettings.glowIntensity + 'px';
-    document.getElementById('speedValue').textContent = (currentSettings.animationSpeed / 1000).toFixed(1) + 's';
-    document.getElementById('stepValue').textContent = currentSettings.stepSize + 'px';
     
     const glowContainer = document.getElementById('glowIntensityContainer');
     glowContainer.style.display = currentSettings.glowEffect ? 'flex' : 'none';
@@ -81,8 +77,8 @@ function saveSettings() {
         if (element) {
             if (element.type === 'checkbox') {
                 currentSettings[key] = element.checked;
-            } else if (element.type === 'range') {
-                currentSettings[key] = parseInt(element.value);
+            } else if (element.type === 'range' || element.type === 'number') {
+                currentSettings[key] = parseFloat(element.value);
             } else {
                 currentSettings[key] = element.value;
             }
@@ -114,11 +110,21 @@ function showStatus(message, type) {
 }
 
 function setupEventListeners() {
-    const rangeInputs = ['lineThickness', 'lineOpacity', 'glowIntensity', 'animationSpeed', 'stepSize'];
+    // Range inputs (opacity only)
+    const rangeInputs = ['lineOpacity'];
     rangeInputs.forEach(id => {
         document.getElementById(id).addEventListener('input', (e) => {
             currentSettings[id] = parseInt(e.target.value);
             updateValueDisplays();
+            updatePreview();
+        });
+    });
+    
+    // Number inputs (unlimited values)
+    const numberInputs = ['lineThickness', 'glowIntensity', 'animationSpeed', 'stepSize'];
+    numberInputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+            currentSettings[id] = parseFloat(e.target.value);
             updatePreview();
         });
     });
